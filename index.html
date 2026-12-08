@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국방소프트컴퓨팅연구소 | Korea Defense Soft Computing Research Center</title>
+    <meta name="naver-site-verification" content="d0e5caabef957ac371f410219321ebe0cbb4d4a6" />
+    <meta name="description" content="국방소프트컴퓨팅연구소(KDSC) - 자율지능 지휘통제(C2), 국방 온톨로지·지식그래프, 소버린 AI, 유·무인 복합전투체계(MUM-T), 지능형 감시정찰(ISR) 및 국방 AI 보안 연구">
+    <link rel="canonical" href="https://www.kdsc.re.kr/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="국방소프트컴퓨팅연구소 | Korea Defense Soft Computing Research Center">
+    <meta property="og:description" content="자율지능 C2 · 지식그래프 · 소버린 AI부터 유·무인 복합 작전까지 신뢰할 수 있는 차세대 국방인공지능 핵심 기술을 연구합니다.">
+    <meta property="og:url" content="https://www.kdsc.re.kr/">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR, Orbitron, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        hud: ['Orbitron', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        defense: {
+                            950: '#050914',
+                            900: '#091224',
+                            800: '#0f1d38',
+                            700: '#1a2e52',
+                            accent: '#38bdf8',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-header {
+            background: rgba(5, 9, 20, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 75% 50%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.06) 35%, rgba(5, 9, 20, 0.96) 72%, #050914 100%);
+        }
+        .hud-grid {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .hud-frame {
+            background: linear-gradient(145deg, rgba(9, 18, 36, 0.82) 0%, rgba(5, 9, 20, 0.92) 100%);
+            box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.08), 0 0 32px rgba(6, 182, 212, 0.12);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.75; }
+            50% { opacity: 1; }
+        }
+        .ai-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-defense-accent selection:text-defense-950">
+
+    <!-- ==================== 1. STICKY HEADER & NAVIGATION ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-slate-800/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-[88px] sm:h-[96px]">
+                <!-- Brand Logo: Enlarged 'DEFENSE AI' Layered Vector SVG Emblem -->
+                <a href="#home" class="flex items-center space-x-3.5 sm:space-x-4 group focus:outline-none">
+                    <div class="w-16 h-16 sm:w-[76px] sm:h-[76px] flex-shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_16px_rgba(56,189,248,0.45)]">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="국방소프트컴퓨팅연구소 DEFENSE AI 엠블럼">
+                            <defs>
+                                <!-- Metallic Outer Rim Gradient -->
+                                <linearGradient id="rimMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f1f5f9"/>
+                                    <stop offset="30%" stop-color="#64748b"/>
+                                    <stop offset="65%" stop-color="#cbd5e1"/>
+                                    <stop offset="100%" stop-color="#334155"/>
+                                </linearGradient>
+                                <!-- Deep Navy Core Gradient -->
+                                <radialGradient id="navyCore" cx="50%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#11264d"/>
+                                    <stop offset="65%" stop-color="#081329"/>
+                                    <stop offset="100%" stop-color="#040914"/>
+                                </radialGradient>
+                                <!-- Tactical Shield Silver Gradient -->
+                                <linearGradient id="shieldSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f8fafc"/>
+                                    <stop offset="45%" stop-color="#94a3b8"/>
+                                    <stop offset="100%" stop-color="#475569"/>
+                                </linearGradient>
+                                <!-- Shield Inner Dark Plate -->
+                                <linearGradient id="shieldInner" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="50%" stop-color="#0f172a"/>
+                                    <stop offset="100%" stop-color="#060d1f"/>
+                                </linearGradient>
+                                <!-- Three-Pronged Cyan Wing Gradient -->
+                                <linearGradient id="cyanWing" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7dd3fc"/>
+                                    <stop offset="45%" stop-color="#0284c7"/>
+                                    <stop offset="100%" stop-color="#0369a1"/>
+                                </linearGradient>
+                                <!-- Glowing AI Text Gradient -->
+                                <linearGradient id="aiTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="60%" stop-color="#e0f2fe"/>
+                                    <stop offset="100%" stop-color="#38bdf8"/>
+                                </linearGradient>
+                                <!-- Glow Filter for AI -->
+                                <filter id="cyanNeon" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                                <!-- Curved Text Paths -->
+                                <path id="headerTopArc" d="M 23,100 A 77,77 0 1,1 177,100" />
+                                <path id="headerBottomArc" d="M 182,104 A 82,82 0 0,1 18,104" />
+                            </defs>
+
+                            <!-- 1. Outer Metallic & Navy Circular Ring -->
+                            <circle cx="100" cy="100" r="97" fill="url(#rimMetallic)"/>
+                            <circle cx="100" cy="100" r="92" fill="#060d1f" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6"/>
+                            <!-- Inner Ring Border -->
+                            <circle cx="100" cy="100" r="63" fill="url(#navyCore)" stroke="url(#rimMetallic)" stroke-width="2.5"/>
+
+                            <!-- 2. Curved Ring Typography (Enlarged & High Contrast) -->
+                            <text fill="#ffffff" font-size="14.5" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="1.2">
+                                <textPath href="#headerTopArc" startOffset="50%" text-anchor="middle">SOFT COMPUTING</textPath>
+                            </text>
+                            <text fill="#f1f5f9" font-size="12.2" font-weight="800" font-family="Orbitron, sans-serif" letter-spacing="0.9">
+                                <textPath href="#headerBottomArc" startOffset="50%" text-anchor="middle">FOR MILITARY SYSTEMS</textPath>
+                            </text>
+                            <!-- Ring Side Dots -->
+                            <circle cx="20" cy="100" r="2.5" fill="#38bdf8"/>
+                            <circle cx="180" cy="100" r="2.5" fill="#38bdf8"/>
+
+                            <!-- 3. Inner Tech Radar / Circuit Lines -->
+                            <circle cx="100" cy="100" r="54" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="18 6 4 6"/>
+                            <circle cx="100" cy="100" r="45" fill="none" stroke="#38bdf8" stroke-width="0.7" stroke-opacity="0.25"/>
+                            <!-- Subtle Circuit Nodes -->
+                            <path d="M 52,82 L 64,82 M 136,82 L 148,82 M 55,118 L 67,118 M 133,118 L 145,118" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.4"/>
+
+                            <!-- 4. Three-Pronged Metallic Cyan/Silver Wing Emblem Radiating Behind Shield -->
+                            <!-- Left Wing -->
+                            <polygon points="100,103 33,73 61,102" fill="url(#cyanWing)" stroke="#bae6fd" stroke-width="0.9"/>
+                            <polygon points="100,103 33,73 63,90" fill="#e0f2fe" fill-opacity="0.45"/>
+                            <!-- Right Wing -->
+                            <polygon points="100,103 167,73 139,102" fill="url(#cyanWing)" stroke="#bae6fd" stroke-width="0.9"/>
+                            <polygon points="100,103 167,73 137,90" fill="#e0f2fe" fill-opacity="0.45"/>
+                            <!-- Bottom Prong -->
+                            <polygon points="100,103 100,169 88,132" fill="url(#cyanWing)" stroke="#bae6fd" stroke-width="0.9"/>
+                            <polygon points="100,103 100,169 112,132" fill="#0369a1"/>
+
+                            <!-- 5. Tactical Defense Shield (Slightly Larger for Crisp Text) -->
+                            <path d="M 62,62 L 100,51 L 138,62 L 138,104 C 138,129 121,146 100,154 C 79,146 62,129 62,104 Z"
+                                  fill="url(#shieldSilver)" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M 67,66 L 100,56 L 133,66 L 133,103 C 133,125 118,140 100,148 C 82,140 67,125 67,103 Z"
+                                  fill="url(#shieldInner)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.75"/>
+
+                            <!-- Shield Top Header Bar for DEFENSE -->
+                            <path d="M 69,68 L 100,59 L 131,68 L 128,84 L 72,84 Z" fill="#f1f5f9"/>
+                            <text x="100" y="79.5" text-anchor="middle" fill="#050914" font-size="11.5" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="0.5">DEFENSE</text>
+
+                            <!-- 6. Bold Glowing 'AI' Centerpiece -->
+                            <rect x="71" y="88" width="58" height="39" rx="7" fill="#0284c7" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.4"/>
+                            <text x="100" y="120" text-anchor="middle" fill="url(#aiTextGrad)" filter="url(#cyanNeon)" font-size="35" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="1.5">AI</text>
+                        </svg>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+                            국방소프트컴퓨팅연구소
+                        </span>
+                        <span class="text-[11px] sm:text-xs font-medium text-slate-300 tracking-tight mt-1.5">
+                            Korea Defense Soft Computing Research Center
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7">
+                    <a href="#greeting" class="text-sm font-semibold text-slate-300 hover:text-defense-accent transition-colors py-2">인사말 · 약력</a>
+                    <a href="#about" class="text-sm font-semibold text-slate-300 hover:text-defense-accent transition-colors py-2">연구소 소개</a>
+                    <a href="#research" class="text-sm font-semibold text-slate-300 hover:text-defense-accent transition-colors py-2">연구분야</a>
+                    <a href="#location" class="px-4 py-2 rounded-lg bg-defense-accent/15 hover:bg-defense-accent/25 border border-defense-accent/40 text-defense-accent text-sm font-semibold transition-all">
+                        오시는 길
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-lg text-slate-300 hover:bg-slate-800/80 focus:outline-none" aria-label="메뉴 열기">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-defense-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-1.5 shadow-2xl">
+            <a href="#greeting" class="mobile-link block px-4 py-3 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">연구소장 인사말 · 약력</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">연구소 소개</a>
+            <a href="#research" class="mobile-link block px-4 py-3 rounded-lg text-sm font-semibold text-slate-200 hover:bg-slate-800">연구분야</a>
+            <a href="#location" class="mobile-link block px-4 py-3 rounded-lg text-sm font-semibold text-defense-accent bg-defense-accent/10 border border-defense-accent/30">오시는 길</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. COMPACT FUTURISTIC HERO SECTION (HALF-HEIGHT: ~400px) ==================== -->
+    <section id="home" class="relative pt-[88px] sm:pt-[96px] bg-defense-950 text-white overflow-hidden border-b border-slate-800">
+        <!-- Radial Lighting & HUD Coordinate Grid -->
+        <div class="absolute inset-0 hero-bg hud-grid pointer-events-none"></div>
+
+        <!-- HUD Corner Brackets -->
+        <div class="hidden sm:block absolute top-[108px] left-5 w-4 h-4 border-t-2 border-l-2 border-sky-400/50 pointer-events-none"></div>
+        <div class="hidden sm:block absolute top-[108px] right-5 w-4 h-4 border-t-2 border-r-2 border-sky-400/50 pointer-events-none"></div>
+        <div class="hidden sm:block absolute bottom-4 left-5 w-4 h-4 border-b-2 border-l-2 border-sky-400/40 pointer-events-none"></div>
+        <div class="hidden sm:block absolute bottom-4 right-5 w-4 h-4 border-b-2 border-r-2 border-sky-400/40 pointer-events-none"></div>
+
+        <!-- Compact Container (380px~420px Height Target) -->
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-11 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Side: Core Headline, Subtitle & Quick Anchors -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center space-x-2.5 px-3 py-1 rounded-full bg-defense-900/90 border border-sky-400/35">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+                        </span>
+                        <span class="text-[11px] font-hud font-semibold text-sky-300 tracking-wider uppercase">
+                            DEFENSE AI & SOFT COMPUTING
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-black tracking-tight leading-[1.2] text-white">
+                        미래 전장을 선도하는 국방 AI 연구
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-[17px] leading-relaxed font-normal max-w-xl">
+                        자율지능 C2 · 지식그래프 · 소버린 AI부터 유·무인 복합 작전까지<br class="hidden sm:inline" />
+                        신뢰할 수 있는 <span class="text-sky-300 font-semibold">차세대 국방인공지능 핵심 기술</span>을 연구합니다.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#greeting" class="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-defense-950 font-bold text-xs sm:text-sm shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all inline-flex items-center space-x-2">
+                            <span>연구소장 인사말</span>
+                            <i class="fa-solid fa-arrow-down text-[11px]"></i>
+                        </a>
+                        <a href="#location" class="px-5 py-2.5 rounded-xl bg-defense-900/80 hover:bg-defense-800 border border-slate-700 hover:border-sky-400/50 text-slate-200 font-semibold text-xs sm:text-sm transition-all inline-flex items-center space-x-2">
+                            <span>오시는 길 / 문의</span>
+                            <i class="fa-regular fa-envelope text-[11px] text-sky-400"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Compact Futuristic Tactical Radar & Knowledge Graph HUD -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl hud-frame border border-sky-400/30 p-3 overflow-hidden h-[200px] sm:h-[220px]">
+                        <div class="flex items-center justify-between text-[10px] font-mono text-sky-400/80 mb-1.5 px-1">
+                            <span>C4I · ONTOLOGY · KG NODE</span>
+                            <span class="ai-glow text-sky-300">ACTIVE</span>
+                        </div>
+                        <div class="relative w-full h-[165px] sm:h-[182px] rounded-xl overflow-hidden bg-defense-950/80 border border-slate-800/80">
+                            <canvas id="tactical-hud-canvas" class="block w-full h-full"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION 1: 연구소장 인사말 및 약력 (DIRECTOR'S GREETING & PROFILE) ==================== -->
+    <section id="greeting" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-hud font-bold tracking-widest text-sky-600 uppercase">DIRECTOR'S MESSAGE & PROFILE</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">연구소장 인사말</h2>
+            </div>
+
+            <!-- 3-1. Greeting Card -->
+            <div class="rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Column: Mission Highlight & Director Sign-off Card -->
+                    <div class="lg:col-span-4 bg-defense-900 text-white p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Subtle Background Grid -->
+                        <div class="absolute inset-0 hud-grid opacity-40 pointer-events-none"></div>
+
+                        <div class="relative z-10 space-y-4">
+                            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+                                <i class="fa-solid fa-quote-left text-[10px]"></i>
+                                <span>MISSION & VISION</span>
+                            </div>
+                            <blockquote class="text-lg sm:text-xl font-bold leading-snug text-white">
+                                “현장의 작전 개념을 이해하고, 신뢰와 근거로 답하는 <span class="text-defense-accent">국방 AI 소프트웨어</span>를 연구합니다.”
+                            </blockquote>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+                                불확실성과 복합 위협이 상존하는 미래 전장 환경에서, 지휘관과 전투원이 믿고 활용할 수 있는 설명 가능하고 강건한 소프트컴퓨팅 핵심 기술을 구현하겠습니다.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-8 pt-6 border-t border-slate-700/80">
+                            <div class="text-xs text-slate-400">국방소프트컴퓨팅연구소</div>
+                            <div class="mt-1 flex items-baseline space-x-2">
+                                <span class="text-sm font-semibold text-sky-300">연구소장</span>
+                                <!-- 아래 성함 부분을 실제 연구소장님 성함으로 수정해 주세요 -->
+                                <span class="text-xl font-extrabold text-white tracking-wide">양 승 룡</span>
+                            </div>
+                            <div class="mt-1.5 text-[11px] text-slate-400">
+                                공학박사 · 前 해군 제3해상전투전단장
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Detailed Greeting Message -->
+                    <div class="lg:col-span-8 p-7 sm:p-10 flex flex-col justify-center space-y-5 text-slate-700 text-sm sm:text-[15.5px] leading-[1.85]">
+                        <p class="font-bold text-slate-900 text-base sm:text-lg">
+                            안녕하십니까.<br class="sm:hidden" />
+                            국방소프트컴퓨팅연구소 홈페이지를 방문해 주신 여러분을 진심으로 환영합니다.
+                        </p>
+
+                        <p>
+                            오늘날 전장 환경은 네트워크 중심전(NCW)을 넘어 인공지능(AI)과 데이터가 승패를 좌우하는 지능형 복합전장으로 빠르게 전환되고 있습니다. 방대한 다출처 전장 정보를 실시간으로 융합하고, 촉박한 시간 내에 최적의 작전 방책을 도출하기 위해서는 단순한 자동화를 넘어 군사 교리와 작전 맥락을 정확히 이해하는 <strong>고신뢰 국방 인공지능 기술</strong>이 필수적입니다.
+                        </p>
+
+                        <p>
+                            우리 <strong>국방소프트컴퓨팅연구소</strong>는 야전 작전지휘와 합동·해군 C4I 체계 소요·전투체계 기획을 아우른 실무 경험과 전산학 연구 역량을 바탕으로, <strong>국방 온톨로지·지식그래프</strong> 기반의 시맨틱 추론과 불확실한 환경에서도 강건하게 동작하는 <strong>소프트컴퓨팅(Soft Computing)</strong> 기술을 접목하여 실전적이고 설명 가능한 국방 AI 소프트웨어 원천 기술을 연구하고 있습니다.
+                        </p>
+
+                        <p>
+                            앞으로도 자율지능 지휘통제(C2), 유·무인 복합전투체계(MUM-T), 국방 소버린 AI, 지능형 감시정찰(ISR) 및 국방 AI 보안에 이르기까지 대한민국 국방 과학기술 발전에 실질적으로 기여하는 내실 있는 연구기관으로 성장해 나가겠습니다. 산·학·연·군 관계자 여러분의 지속적인 관심과 협력을 부탁드립니다.
+                        </p>
+
+                        <div class="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 text-xs sm:text-sm text-slate-500">
+                            <span>감사합니다.</span>
+                            <span class="font-bold text-slate-800">국방소프트컴퓨팅연구소장 배상</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-2. Director Career & Education Grid -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: 주요경력 (최근 순) -->
+                <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-base">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">주요경력</h3>
+                                <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">CAREER HIGHLIGHTS</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">최근 순</span>
+                    </div>
+
+                    <ul class="space-y-3 text-sm sm:text-[15px] text-slate-700">
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500 mt-2 flex-shrink-0"></span>
+                            <span class="font-semibold text-slate-900">해군 제3함대 부사령관 겸 제3해상전투전단장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군 제3함대 참모장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군 제77기동군수전대장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군본부 정보화기획부 전투체계과장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군 청해부대 제21진 부대장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군 구축함 왕건함(DDH-978) 함장</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>합참 지휘통제체계과 C4I체계 소요담당</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                            <span>해군본부 전장체계관리과 C4I체계담당</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right: 주요학력 (최근 순) -->
+                <div class="lg:col-span-5 rounded-2xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">주요학력</h3>
+                                    <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">EDUCATION & RESEARCH</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">최근 순</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm sm:text-[15px] text-slate-700">
+                            <li class="flex items-start space-x-3">
+                                <span class="w-2 h-2 rounded-full bg-sky-500 mt-2 flex-shrink-0"></span>
+                                <span class="font-semibold text-slate-900">KAIST 을지연구소 해군협력팀장</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                                <span>국방대학교 안전보장대학원 안보과정</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                                <span class="font-medium text-slate-800">연세대학교 컴퓨터공학 박사</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                                <span>국방대학교 전산학과 석사</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="w-2 h-2 rounded-full bg-sky-500/80 mt-2 flex-shrink-0"></span>
+                                <span>한국해양대학교 항해학과 학사</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Domain Synergy Note -->
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 leading-relaxed">
+                            <span class="font-bold text-slate-800"><i class="fa-solid fa-compass text-sky-600 mr-1.5"></i>작전·기술 융합 전문성</span><br />
+                            해상전투전단 지휘 및 합참·해군본부 C4I·전투체계 기획 경험과 컴퓨터공학(인공지능) 박사 연구 역량을 결합하여 현장 중심의 국방 AI 솔루션을 설계합니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SECTION 2: 연구소 소개 (ABOUT - 5 CORE DEFENSE AI AREAS) ==================== -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-hud font-bold tracking-widest text-sky-600 uppercase">ABOUT & STRATEGIC FOCUS</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">연구소 소개</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-[17px] leading-relaxed">
+                    <strong>국방소프트컴퓨팅연구소</strong>는 미래 전장 환경에서 요구되는 핵심 국방 인공지능(Defense AI) 5대 전략 분야를 중심으로 
+                    신뢰성 있고 설명 가능한 국방 소프트웨어 핵심 기술을 연구합니다.
+                </p>
+            </div>
+
+            <!-- 5 Priority Defense AI Research Areas -->
+            <div class="space-y-4">
+                <!-- Priority 01 -->
+                <div class="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                    <div class="flex items-center space-x-3 sm:block flex-shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-defense-900 text-defense-accent font-hud font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            01
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                AI 기반 지휘결심지원 및 자율지능 지휘통제(C2)
+                            </h3>
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">핵심 주력</span>
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            전장 상황의 다출처 데이터를 실시간으로 융합·분석하여 지휘관의 최적 의사결정을 지원하고, 한국군지휘통제체계(KCCS)와 연동되는 자율지능형 지휘통제 체계를 구축합니다. 특히 <strong>국방 온톨로지 및 지식그래프</strong> 기반의 시맨틱 전장 상황인식과 추론 기술을 핵심 기반으로 연구합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Priority 02 -->
+                <div class="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                    <div class="flex items-center space-x-3 sm:block flex-shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-defense-900 text-defense-accent font-hud font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            02
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors mb-1.5">
+                            AI 기반 유·무인 복합전투체계(MUM-T) 및 자율 작전기능 구현
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            병력 자원 감소와 미래 전장 환경 변화에 대응하기 위해 드론·무인수상정·무인잠수정 등 다양한 무인 체계에 자율주행·자율임무수행·군집제어 AI를 탑재하여 유인 전력과 실시간으로 협업하는 차세대 작전 기술을 연구합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Priority 03 -->
+                <div class="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                    <div class="flex items-center space-x-3 sm:block flex-shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-defense-900 text-defense-accent font-hud font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            03
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors mb-1.5">
+                            국방 특화 소버린 AI(Sovereign AI) 및 LLM 기반 파운데이션 모델 설계
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            군 폐쇄망 환경에서도 독자적으로 AI 모델을 학습·운용할 수 있도록 군사 교리와 작전 데이터를 반영한 국방 전용 대규모 언어모델(LLM)·멀티모달 모델 및 국방 AI 플랫폼 아키텍처를 연구합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Priority 04 -->
+                <div class="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                    <div class="flex items-center space-x-3 sm:block flex-shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-defense-900 text-defense-accent font-hud font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            04
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors mb-1.5">
+                            지능형 감시정찰(ISR) 및 다중 센서 융합 AI 기반 표적 식별·분석 기술
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            위성·정찰기·레이더·전술 센서에서 수집되는 방대한 다중 영상 및 신호 데이터를 AI로 자동 판독·융합하여 전장 위협을 조기에 탐지하고 표적을 정밀 식별하는 지능형 감시정찰 기술을 연구합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Priority 05 -->
+                <div class="group p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-400/70 hover:bg-white hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+                    <div class="flex items-center space-x-3 sm:block flex-shrink-0">
+                        <div class="w-11 h-11 rounded-xl bg-defense-900 text-defense-accent font-hud font-extrabold text-sm flex items-center justify-center shadow-sm">
+                            05
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors mb-1.5">
+                            AI 기반 사이버·전자기 능동대응 및 국방 보안(MLSecOps) 기술
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            전장 네트워크를 겨냥한 사이버 공격과 전자기 스펙트럼 위협을 실시간으로 탐지·대응하고, 군용 AI 모델 자체의 데이터 오염 및 적대적 공격을 방어하는 신뢰성·보안 검증 기술을 연구합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION 3: 전문 연구분야 (RESEARCH AREAS) ==================== -->
+    <section id="research" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-hud font-bold tracking-widest text-sky-600 uppercase">RESEARCH AREAS</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">전문 연구분야</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        국방 AI 5대 전략 분야를 실현하기 위한 핵심 기술 연구 영역입니다. 각 카드를 선택하면 세부 연구 범위를 확인할 수 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5-Card Aligned Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: AI 기반 지휘결심지원 및 자율지능 지휘통제(C2) -->
+                <div onclick="toggleAreaDetail(1)" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-sky-600 uppercase">AREA 01</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                    AI 기반 지휘결심지원 및 자율지능 C2
+                                </h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="세부 연구 범위 보기" class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-sky-50 text-slate-500 group-hover:text-sky-600 flex items-center justify-center transition-colors">
+                            <i id="icon-area-1" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-[15px] mt-4 leading-relaxed">
+                        다출처 전장 데이터를 실시간으로 융합·분석하여 지휘관의 최적 의사결정을 지원하고, K-JADC2와 연동되는 자율지능형 지휘통제(C2) 소프트웨어 아키텍처를 연구합니다.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">지휘결심지원(CDSS)</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">자율지능 C2</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">작전방책(COA) 추론</span>
+                    </div>
+
+                    <!-- Expandable Technical Scope -->
+                    <div id="detail-area-1" class="hidden mt-5 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800">주요 기술 및 연구 범위</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>실시간 공통작전상황도(COP) 상황인식 고도화 및 위협 평가 모델</li>
+                            <li>다기준 의사결정 기반 최적 작전방책(COA) 자동 생성·비교·평가 알고리즘</li>
+                            <li>K-JADC2 및 이기종 C4I 체계 간 지능형 상호운용성 프레임워크</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: 국방 온톨로지 · 지식그래프 및 소버린 AI -->
+                <div onclick="toggleAreaDetail(2)" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-sky-600 uppercase">AREA 02</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                    국방 온톨로지 · 지식그래프 및 소버린 AI
+                                </h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="세부 연구 범위 보기" class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-sky-50 text-slate-500 group-hover:text-sky-600 flex items-center justify-center transition-colors">
+                            <i id="icon-area-2" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-[15px] mt-4 leading-relaxed">
+                        군사 교리와 전장 지식을 의미론적으로 구조화한 국방 온톨로지·지식그래프와, 폐쇄망 환경에서 독자 운용 가능한 국방 특화 소버린 AI(LLM·멀티모달) 및 소프트컴퓨팅 추론 기술을 연구합니다.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">국방 온톨로지·지식그래프</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">국방 소버린 AI</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">뉴로-심볼릭 추론</span>
+                    </div>
+
+                    <!-- Expandable Technical Scope -->
+                    <div id="detail-area-2" class="hidden mt-5 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800">주요 기술 및 연구 범위</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>군사 교범·작전 데이터 기반 국방 도메인 온톨로지 및 전술 지식그래프 구축</li>
+                            <li>군 폐쇄망 환경 최적화 국방 특화 파운데이션 모델(LLM) 및 검색증강생성(GraphRAG) 기술 개발</li>
+                            <li>불확실한 전장 환경에 강건한 소프트컴퓨팅(멀티 에이전트·뉴로-심볼릭) 설명 가능 AI 개발</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 3: 유·무인 복합전투체계(MUM-T) 자율지능형 작전 -->
+                <div onclick="toggleAreaDetail(3)" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-sky-600 uppercase">AREA 03</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                    유·무인 복합전투체계(MUM-T) 자율지능형 작전
+                                </h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="세부 연구 범위 보기" class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-sky-50 text-slate-500 group-hover:text-sky-600 flex items-center justify-center transition-colors">
+                            <i id="icon-area-3" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-[15px] mt-4 leading-relaxed">
+                        드론·무인수상정·무인잠수정 등 다중 무인 체계의 자율임무수행 및 군집제어 알고리즘과, 유인 전력과 실시간으로 작전을 분담·협업하는 유·무인 복합전투체계(MUM-T) 지능화 기술을 연구합니다.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">유·무인 복합(MUM-T)</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">군집제어·자율임무</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">국방 합성전장환경·디지털트윈·LVC</span>
+                    </div>
+
+                    <!-- Expandable Technical Scope -->
+                    <div id="detail-area-3" class="hidden mt-5 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800">주요 기술 및 연구 범위</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>다중 무인 이동체 간 분산 협업·군집제어 및 동적 임무 재할당 알고리즘</li>
+                            <li>유인 지휘통제 체계와 무인 전력 간 실시간 전술 의도 공유 및 협업 인터페이스</li>
+                            <li>에이전트 기반 합성전장환경(M&S)을 활용한 자율 작전 시나리오 모의 검증</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 4: 지능형 감시정찰(ISR) 및 다중 센서 융합 AI 기반 표적 식별·분석 기술(ATR) -->
+                <div onclick="toggleAreaDetail(4)" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-satellite-dish"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-sky-600 uppercase">AREA 04</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                    지능형 감시정찰(ISR) 및 다중 센서 융합 AI 기반 표적 식별·분석 기술
+                                </h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="세부 연구 범위 보기" class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-sky-50 text-slate-500 group-hover:text-sky-600 flex items-center justify-center transition-colors">
+                            <i id="icon-area-4" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-[15px] mt-4 leading-relaxed">
+                        위성·정찰기·레이더 등 다중 센서에서 수집되는 이기종 영상·신호 데이터를 AI로 시공간 정합 및 자동 판독하여 전장 위협을 조기 탐지하고 표적을 정밀 식별하는 기술을 연구합니다.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">지능형 감시정찰(ISR)</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">다중 센서 융합 AI 기반 표적 식별·분석</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">다중센서 데이터 융합</span>
+                    </div>
+
+                    <!-- Expandable Technical Scope -->
+                    <div id="detail-area-4" class="hidden mt-5 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800">주요 기술 및 연구 범위</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>EO/IR·SAR 위성 및 항공 정찰 영상 기반 AI 자동 표적 탐지·분류·추적</li>
+                            <li>다출처 감시정찰 센서 데이터의 시공간 정합 및 전장 객체 상태 추정</li>
+                            <li>식별된 표적 정보의 전술 지식그래프 자동 연계 및 지휘결심지원 실시간 전달</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 5: AI 기반 사이버·전자기 능동대응 및 국방 보안(MLSecOps) -->
+                <div onclick="toggleAreaDetail(5)" class="md:col-span-2 cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 sm:p-7">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-defense-900 text-defense-accent flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-mono font-bold text-sky-600 uppercase">AREA 05</span>
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                    AI 기반 사이버·전자기 능동대응 및 국방 보안(MLSecOps)
+                                </h3>
+                            </div>
+                        </div>
+                        <button type="button" aria-label="세부 연구 범위 보기" class="w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-sky-50 text-slate-500 group-hover:text-sky-600 flex items-center justify-center transition-colors">
+                            <i id="icon-area-5" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-[15px] mt-4 leading-relaxed">
+                        전장 네트워크를 겨냥한 사이버 공격과 전자기 스펙트럼 위협을 실시간으로 탐지·대응하고, 군용 AI 모델 자체의 데이터 오염·적대적 공격을 방어하는 신뢰성 및 보안 검증(MLSecOps) 기술을 연구합니다.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">사이버·전자기 능동대응</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">국방 AI 보안(MLSecOps)</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">적대적 공격 방어·신뢰성 검증</span>
+                    </div>
+
+                    <!-- Expandable Technical Scope -->
+                    <div id="detail-area-5" class="hidden mt-5 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2">
+                        <div class="font-bold text-slate-800">주요 기술 및 연구 범위</div>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>전술 통신망 및 지휘통제 체계 대상 지능형 사이버 위협 탐지·자율 대응 모델</li>
+                            <li>전자기 스펙트럼 환경 인지 및 재밍·간섭 위협 분석을 위한 AI 신호 처리</li>
+                            <li>군용 AI 학습 데이터 무결성 검증, 적대적 회피·오염 공격 방어 및 모델 신뢰성 평가</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         [추후 확장용 템플릿] 연구실적 및 논문 섹션: 실적이 축적되면 주석을 해제하여 사용하세요
+    ========================================================================== -->
+    <!--
+    <section id="achievements" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-hud font-bold tracking-widest text-sky-600 uppercase">PUBLICATIONS & PROJECTS</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">연구실적 및 논문</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    국방소프트컴퓨팅연구소의 주요 연구 수행 과제 및 학술 발표 실적입니다.
+                </p>
+            </div>
+            <div class="space-y-4">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center space-x-2 text-xs font-bold text-sky-700 mb-1">
+                        <span>구분 (예: 학술논문 / 연구과제 / 특허)</span>
+                        <span>•</span>
+                        <span>연도</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">실적 제목을 입력하세요</h3>
+                    <p class="text-sm text-slate-600 mt-1">학술지명, 발주기관 또는 상세 설명을 입력하세요.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- ==================== 6. SECTION 4: 오시는 길 / 문의 (LOCATION & CONTACT) ==================== -->
+    <section id="location" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-hud font-bold tracking-widest text-sky-600 uppercase">LOCATION & CONTACT</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">오시는 길 / 문의</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    국방소프트컴퓨팅연구소 위치 안내 및 연구 협력·기술 자문 공식 창구입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Schematic Vector Map, Verified Address & Email -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Custom Schematic Vector Map (Daejeon Seo-gu / Gyebaek-ro 900 / Tram City A401) -->
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-100 shadow-sm">
+                        <div class="px-4 py-2.5 bg-defense-900 text-white flex items-center justify-between text-xs">
+                            <span class="font-semibold flex items-center space-x-2">
+                                <i class="fa-solid fa-map-location-dot text-defense-accent"></i>
+                                <span>위치 안내도 (대전 서구 계백로 900)</span>
+                            </span>
+                            <span class="font-mono text-[11px] text-sky-300">TRAM CITY A401</span>
+                        </div>
+                        <div class="w-full h-[210px] bg-slate-50 relative">
+                            <svg viewBox="0 0 600 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="대전광역시 서구 계백로 900 트램시티 A401호 약도">
+                                <!-- Background Grid -->
+                                <rect width="600" height="260" fill="#f1f5f9"/>
+                                <g stroke="#e2e8f0" stroke-width="1">
+                                    <line x1="0" y1="50" x2="600" y2="50"/>
+                                    <line x1="0" y1="130" x2="600" y2="130"/>
+                                    <line x1="0" y1="210" x2="600" y2="210"/>
+                                    <line x1="120" y1="0" x2="120" y2="260"/>
+                                    <line x1="300" y1="0" x2="300" y2="260"/>
+                                    <line x1="480" y1="0" x2="480" y2="260"/>
+                                </g>
+
+                                <!-- Secondary Roads -->
+                                <path d="M 165,0 L 195,260" stroke="#ffffff" stroke-width="14" fill="none"/>
+                                <path d="M 165,0 L 195,260" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+                                <path d="M 430,0 L 410,260" stroke="#ffffff" stroke-width="14" fill="none"/>
+                                <path d="M 430,0 L 410,260" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+
+                                <!-- Main Arterial Road: 계백로 (Gyebaek-ro) -->
+                                <path d="M 0,165 Q 300,150 600,135" stroke="#ffffff" stroke-width="24" fill="none"/>
+                                <path d="M 0,165 Q 300,150 600,135" stroke="#94a3b8" stroke-width="2" fill="none"/>
+                                <path d="M 0,165 Q 300,150 600,135" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 8" fill="none"/>
+
+                                <!-- Road Labels -->
+                                <rect x="65" y="149" width="76" height="20" rx="4" fill="#0f172a"/>
+                                <text x="103" y="163" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">계백로</text>
+
+                                <text x="495" y="122" fill="#475569" font-size="11" font-weight="600">대전 서구 방면 →</text>
+                                <text x="35" y="192" fill="#475569" font-size="11" font-weight="600">← 계룡 방면</text>
+
+                                <!-- Target Building Block: 트램시티 A401호 -->
+                                <rect x="242" y="64" width="116" height="66" rx="10" fill="#091224" stroke="#38bdf8" stroke-width="2.5"/>
+                                <text x="300" y="92" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">트램시티 A401호</text>
+                                <text x="300" y="110" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">국방소프트컴퓨팅연구소</text>
+
+                                <!-- Location Pin Marker -->
+                                <circle cx="300" cy="44" r="14" fill="#0284c7" fill-opacity="0.22"/>
+                                <circle cx="300" cy="44" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+                                <line x1="300" y1="51" x2="300" y2="64" stroke="#0284c7" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Verified Address & Email Details Card -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+                        <!-- Address -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-9 h-9 rounded-lg bg-defense-900 text-defense-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500">연구소 주소</div>
+                                    <p class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+                                        대전광역시 서구 계백로 900, 트램시티 A401호
+                                    </p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyText('대전광역시 서구 계백로 900, 트램시티 A401호', '주소가 클립보드에 복사되었습니다.')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold flex-shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i>주소 복사
+                            </button>
+                        </div>
+
+                        <!-- External Map Links -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EA%B3%84%EB%B0%B1%EB%A1%9C%20900" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-500 text-slate-700 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center space-x-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span>네이버 지도 보기</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                            </a>
+                            <a href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EA%B3%84%EB%B0%B1%EB%A1%9C%20900" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-white hover:bg-amber-50/70 border border-slate-200 hover:border-amber-400 text-slate-700 text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center space-x-1.5">
+                                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                                <span>카카오맵 보기</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
+                            </a>
+                        </div>
+
+                        <hr class="border-slate-200">
+
+                        <!-- Email -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-9 h-9 rounded-lg bg-defense-900 text-defense-accent flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-envelope text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-500">공식 이메일</div>
+                                    <a href="mailto:warzzang@gmail.com" class="inline-block text-sm sm:text-base font-bold font-mono text-sky-700 hover:text-sky-600 mt-0.5">
+                                        warzzang@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-1.5 flex-shrink-0">
+                                <button type="button" onclick="copyText('warzzang@gmail.com', '이메일 주소(warzzang@gmail.com)가 복사되었습니다.')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition-colors">
+                                    <i class="fa-regular fa-copy mr-1"></i>이메일 복사
+                                </button>
+                                <a href="mailto:warzzang@gmail.com" class="px-3 py-1.5 rounded-lg bg-defense-900 hover:bg-defense-800 text-white text-xs font-semibold transition-colors">
+                                    메일 쓰기
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Clean Email Inquiry Helper (Client Mailto / Clipboard Copy) -->
+                <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">연구협력 및 기술자문 문의</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1.5 mb-6 leading-relaxed">
+                        문의 내용을 작성하신 후 <strong>[이메일 앱 열기]</strong>를 선택하시면 기본 메일 프로그램이 실행되며, 웹메일을 이용하실 경우 <strong>[내용 복사]</strong> 후 <span class="font-mono font-semibold text-slate-700">warzzang@gmail.com</span>으로 발송하실 수 있습니다.
+                    </p>
+
+                    <form id="inquiry-form" onsubmit="openMailClient(event)" class="space-y-4">
+                        <div>
+                            <label for="inquiry-category" class="block text-xs font-bold text-slate-700 mb-1.5">관심 연구분야 / 문의 구분</label>
+                            <select id="inquiry-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-sky-500">
+                                <option value="AI 기반 지휘결심지원 및 자율지능 C2">AI 기반 지휘결심지원 및 자율지능 C2</option>
+                                <option value="국방 온톨로지 · 지식그래프 및 소버린 AI">국방 온톨로지 · 지식그래프 및 소버린 AI</option>
+                                <option value="유·무인 복합전투체계(MUM-T) 자율 작전">유·무인 복합전투체계(MUM-T) 자율 작전</option>
+                                <option value="지능형 감시정찰(ISR) 및 다중 센서 융합 AI 기반 표적 식별·분석">지능형 감시정찰(ISR) 및 다중 센서 융합 AI 기반 표적 식별·분석</option>
+                                <option value="AI 기반 사이버·전자기 능동대응 및 국방 보안(MLSecOps)">AI 기반 사이버·전자기 능동대응 및 국방 보안(MLSecOps)</option>
+                                <option value="공동연구 및 일반 문의">공동연구 및 일반 문의</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-bold text-slate-700 mb-1.5">성함 / 직급 <span class="text-red-500">*</span></label>
+                                <input type="text" id="sender-name" required placeholder="성함을 입력하세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                            <div>
+                                <label for="sender-org" class="block text-xs font-bold text-slate-700 mb-1.5">소속 기관 / 부서</label>
+                                <input type="text" id="sender-org" placeholder="소속을 입력하세요" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-body" class="block text-xs font-bold text-slate-700 mb-1.5">문의 내용 <span class="text-red-500">*</span></label>
+                            <textarea id="inquiry-body" rows="5" required placeholder="문의하실 내용을 간략히 작성해주세요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-sky-500"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="submit" class="py-3 px-4 rounded-xl bg-defense-900 hover:bg-defense-800 text-white font-bold text-sm transition-colors flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-paper-plane text-defense-accent"></i>
+                                <span>이메일 앱 열기</span>
+                            </button>
+                            <button type="button" onclick="copyInquiryContent()" class="py-3 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm transition-colors flex items-center justify-center space-x-2">
+                                <i class="fa-regular fa-clipboard"></i>
+                                <span>내용 복사 (웹메일용)</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-defense-950 text-slate-400 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <!-- Footer Brand with Enlarged 'DEFENSE AI' Emblem -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] flex-shrink-0">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="100" cy="100" r="97" fill="url(#rimMetallic)"/>
+                            <circle cx="100" cy="100" r="92" fill="#060d1f" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6"/>
+                            <circle cx="100" cy="100" r="63" fill="url(#navyCore)" stroke="url(#rimMetallic)" stroke-width="2.5"/>
+                            <text fill="#ffffff" font-size="14.5" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="1.2">
+                                <textPath href="#headerTopArc" startOffset="50%" text-anchor="middle">SOFT COMPUTING</textPath>
+                            </text>
+                            <text fill="#f1f5f9" font-size="12.2" font-weight="800" font-family="Orbitron, sans-serif" letter-spacing="0.9">
+                                <textPath href="#headerBottomArc" startOffset="50%" text-anchor="middle">FOR MILITARY SYSTEMS</textPath>
+                            </text>
+                            <polygon points="100,103 33,73 61,102" fill="url(#cyanWing)"/>
+                            <polygon points="100,103 167,73 139,102" fill="url(#cyanWing)"/>
+                            <polygon points="100,103 100,169 88,132" fill="url(#cyanWing)"/>
+                            <path d="M 62,62 L 100,51 L 138,62 L 138,104 C 138,129 121,146 100,154 C 79,146 62,129 62,104 Z" fill="url(#shieldSilver)"/>
+                            <path d="M 67,66 L 100,56 L 133,66 L 133,103 C 133,125 118,140 100,148 C 82,140 67,125 67,103 Z" fill="url(#shieldInner)"/>
+                            <path d="M 69,68 L 100,59 L 131,68 L 128,84 L 72,84 Z" fill="#f1f5f9"/>
+                            <text x="100" y="79.5" text-anchor="middle" fill="#050914" font-size="11.5" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="0.5">DEFENSE</text>
+                            <text x="100" y="120" text-anchor="middle" fill="#e0f2fe" font-size="35" font-weight="900" font-family="Orbitron, sans-serif" letter-spacing="1.5">AI</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-white font-bold text-base sm:text-lg">국방소프트컴퓨팅연구소</div>
+                        <div class="text-xs text-slate-400">Korea Defense Soft Computing Research Center</div>
+                    </div>
+                </div>
+
+                <!-- Verified Address & Contact Info -->
+                <div class="text-xs sm:text-sm text-slate-400 space-y-1 md:text-right">
+                    <p>대전광역시 서구 계백로 900, 트램시티 A401호</p>
+                    <p>
+                        E-mail: <a href="mailto:warzzang@gmail.com" class="text-sky-400 hover:underline font-mono">warzzang@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800/80 mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>© 국방소프트컴퓨팅연구소 (Korea Defense Soft Computing Research Center). All rights reserved.</p>
+                <div class="flex space-x-5">
+                    <a href="#greeting" class="hover:text-slate-300">인사말 · 약력</a>
+                    <a href="#about" class="hover:text-slate-300">연구소 소개</a>
+                    <a href="#research" class="hover:text-slate-300">연구분야</a>
+                    <a href="#location" class="hover:text-slate-300">오시는 길</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST MESSAGE BOX (NO alert()) ==================== -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-defense-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-sky-400/40 flex items-center space-x-3">
+        <i class="fa-solid fa-circle-check text-defense-accent text-lg"></i>
+        <span id="toast-message" class="text-xs sm:text-sm font-medium leading-snug">알림 메시지</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Research Area Expandable Technical Scope Toggle
+        function toggleAreaDetail(id) {
+            const detail = document.getElementById(`detail-area-${id}`);
+            const icon = document.getElementById(`icon-area-${id}`);
+            if (!detail || !icon) return;
+
+            const isHidden = detail.classList.contains('hidden');
+            if (isHidden) {
+                detail.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                detail.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 3. Tactical Radar Sweep + Semantic Knowledge Graph Canvas inside HUD Frame
+        const hudCanvas = document.getElementById('tactical-hud-canvas');
+        const hudCtx = hudCanvas ? hudCanvas.getContext('2d') : null;
+        let kgNodes = [];
+        let sweepAngle = 0;
+
+        function resizeHudCanvas() {
+            if (!hudCanvas || !hudCanvas.parentElement) return;
+            const rect = hudCanvas.parentElement.getBoundingClientRect();
+            hudCanvas.width = rect.width;
+            hudCanvas.height = rect.height;
+            initKgNodes();
+        }
+
+        function initKgNodes() {
+            if (!hudCanvas) return;
+            kgNodes = [];
+            const w = hudCanvas.width;
+            const h = hudCanvas.height;
+            const count = 16;
+            for (let i = 0; i < count; i++) {
+                kgNodes.push({
+                    x: w * (0.48 + Math.random() * 0.48),
+                    y: h * (0.14 + Math.random() * 0.72),
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    r: i % 4 === 0 ? 3.2 : 2,
+                    hub: i % 4 === 0,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function renderTacticalHud() {
+            if (!hudCanvas || !hudCtx) return;
+            const w = hudCanvas.width;
+            const h = hudCanvas.height;
+            hudCtx.clearRect(0, 0, w, h);
+
+            // Subtle Grid inside Canvas
+            hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+            hudCtx.lineWidth = 1;
+            for (let gx = 0; gx < w; gx += 24) {
+                hudCtx.beginPath();
+                hudCtx.moveTo(gx, 0);
+                hudCtx.lineTo(gx, h);
+                hudCtx.stroke();
+            }
+            for (let gy = 0; gy < h; gy += 24) {
+                hudCtx.beginPath();
+                hudCtx.moveTo(0, gy);
+                hudCtx.lineTo(w, gy);
+                hudCtx.stroke();
+            }
+
+            // Left-Center Tactical Radar
+            const cx = w * 0.27;
+            const cy = h * 0.5;
+            const maxR = Math.min(w * 0.22, h * 0.41);
+
+            hudCtx.save();
+            hudCtx.translate(cx, cy);
+
+            // Concentric Radar Rings
+            [0.35, 0.68, 1.0].forEach((ratio, idx) => {
+                hudCtx.beginPath();
+                hudCtx.arc(0, 0, maxR * ratio, 0, Math.PI * 2);
+                hudCtx.strokeStyle = idx === 2 ? 'rgba(56, 189, 248, 0.42)' : 'rgba(56, 189, 248, 0.18)';
+                hudCtx.lineWidth = idx === 2 ? 1.4 : 0.9;
+                hudCtx.stroke();
+            });
+
+            // Crosshair
+            hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+            hudCtx.beginPath();
+            hudCtx.moveTo(-maxR * 1.1, 0);
+            hudCtx.lineTo(maxR * 1.1, 0);
+            hudCtx.moveTo(0, -maxR * 1.1);
+            hudCtx.lineTo(0, maxR * 1.1);
+            hudCtx.stroke();
+
+            // Rotating Radar Sweep Sector
+            sweepAngle += 0.022;
+            hudCtx.save();
+            hudCtx.rotate(sweepAngle);
+
+            hudCtx.beginPath();
+            hudCtx.moveTo(0, 0);
+            hudCtx.arc(0, 0, maxR, -0.55, 0);
+            hudCtx.closePath();
+            const sweepGrad = hudCtx.createRadialGradient(0, 0, 2, 0, 0, maxR);
+            sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+            sweepGrad.addColorStop(1, 'rgba(56, 189, 248, 0.04)');
+            hudCtx.fillStyle = sweepGrad;
+            hudCtx.fill();
+
+            hudCtx.beginPath();
+            hudCtx.moveTo(0, 0);
+            hudCtx.lineTo(maxR, 0);
+            hudCtx.strokeStyle = '#38bdf8';
+            hudCtx.lineWidth = 1.5;
+            hudCtx.stroke();
+            hudCtx.restore();
+
+            // Center Core Dot
+            hudCtx.beginPath();
+            hudCtx.arc(0, 0, 2.5, 0, Math.PI * 2);
+            hudCtx.fillStyle = '#bae6fd';
+            hudCtx.fill();
+
+            hudCtx.restore();
+
+            // Right Side: Semantic Knowledge Graph Network
+            const minX = w * 0.45;
+            const maxX = w * 0.97;
+            const minY = h * 0.12;
+            const maxY = h * 0.88;
+
+            for (let i = 0; i < kgNodes.length; i++) {
+                const n1 = kgNodes[i];
+                n1.x += n1.vx;
+                n1.y += n1.vy;
+                n1.phase += 0.04;
+
+                if (n1.x < minX || n1.x > maxX) n1.vx *= -1;
+                if (n1.y < minY || n1.y > maxY) n1.vy *= -1;
+
+                for (let j = i + 1; j < kgNodes.length; j++) {
+                    const n2 = kgNodes[j];
+                    const dx = n1.x - n2.x;
+                    const dy = n1.y - n2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 78) {
+                        const alpha = (1 - dist / 78) * 0.45;
+                        hudCtx.beginPath();
+                        hudCtx.moveTo(n1.x, n1.y);
+                        hudCtx.lineTo(n2.x, n2.y);
+                        hudCtx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
+                        hudCtx.lineWidth = (n1.hub || n2.hub) ? 1.1 : 0.7;
+                        hudCtx.stroke();
+                    }
+                }
+            }
+
+            // Link Radar Core to Closest Knowledge Hub
+            if (kgNodes.length > 0) {
+                hudCtx.beginPath();
+                hudCtx.setLineDash([3, 4]);
+                hudCtx.moveTo(cx + maxR * 0.85, cy);
+                hudCtx.lineTo(kgNodes[0].x, kgNodes[0].y);
+                hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                hudCtx.lineWidth = 1;
+                hudCtx.stroke();
+                hudCtx.setLineDash([]);
+            }
+
+            // Draw Knowledge Graph Nodes
+            for (let i = 0; i < kgNodes.length; i++) {
+                const n = kgNodes[i];
+                if (n.hub) {
+                    hudCtx.beginPath();
+                    hudCtx.arc(n.x, n.y, n.r + 3 + Math.sin(n.phase) * 1.2, 0, Math.PI * 2);
+                    hudCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                    hudCtx.lineWidth = 0.9;
+                    hudCtx.stroke();
+                }
+                hudCtx.beginPath();
+                hudCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                hudCtx.fillStyle = n.hub ? '#38bdf8' : '#bae6fd';
+                hudCtx.fill();
+            }
+
+            requestAnimationFrame(renderTacticalHud);
+        }
+
+        window.addEventListener('resize', resizeHudCanvas);
+        window.addEventListener('load', () => {
+            resizeHudCanvas();
+            renderTacticalHud();
+        });
+
+        // 4. Clipboard Copy Utility (execCommand for iFrame compatibility)
+        function copyText(text, successMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('복사에 실패했습니다. 직접 선택하여 복사해주세요.');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 5. Email Client & Webmail Copy Helpers
+        function buildInquiryText() {
+            const category = document.getElementById('inquiry-category').value;
+            const name = document.getElementById('sender-name').value.trim();
+            const org = document.getElementById('sender-org').value.trim();
+            const body = document.getElementById('inquiry-body').value.trim();
+
+            return {
+                subject: `[국방소프트컴퓨팅연구소 문의] ${category} - ${name || '문의자'}`,
+                content: `■ 문의 구분: ${category}\n■ 성함/직급: ${name || '-'}\n■ 소속 기관: ${org || '-'}\n\n■ 문의 내용:\n${body}`
+            };
+        }
+
+        function openMailClient(e) {
+            e.preventDefault();
+            const { subject, content } = buildInquiryText();
+            const mailtoUrl = `mailto:warzzang@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(content)}`;
+            window.location.href = mailtoUrl;
+            showToast('기본 이메일 프로그램을 실행합니다. (수신: warzzang@gmail.com)');
+        }
+
+        function copyInquiryContent() {
+            const body = document.getElementById('inquiry-body').value.trim();
+            if (!body) {
+                showToast('복사할 문의 내용을 먼저 입력해주세요.');
+                return;
+            }
+            const { subject, content } = buildInquiryText();
+            const fullText = `받는사람: warzzang@gmail.com\n제목: ${subject}\n\n${content}`;
+            copyText(fullText, '수신 이메일과 작성하신 문의 내용이 복사되었습니다.');
+        }
+
+        // 6. Toast Notification
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const label = document.getElementById('toast-message');
+            label.textContent = msg;
+            box.classList.remove('hidden');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3600);
+        }
+    </script>
+</body>
+</html>
